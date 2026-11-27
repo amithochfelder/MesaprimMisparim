@@ -1,0 +1,99 @@
+{
+  "pack_name": "Pita Animation Production Pack v2 (tail repair)",
+  "canonical_identity": "Golden-orange Pita from existing approved character sheet and user supplied six talking-head frames. No white fur.",
+  "sprite_dimensions": [
+    768,
+    768
+  ],
+  "canvas_coordinate_system": "top-left origin; constant sprite canvas and bottom anchor (paws around y=670)",
+  "file_type": "RGBA PNG; black-keyed approved existing talking/blinking originals were converted to alpha",
+  "directions": {
+    "facing_child": "3/4 toward child/camera; Pita face visible; use when addressing player",
+    "facing_machine": "rear view toward time machine; Pita face NOT visible; do not interpret as LEFT or RIGHT; scene-specific location determines orientation"
+  },
+  "animations": {
+    "tail_wag": {
+      "path": "tail_wag/wag_{index:02d}.png",
+      "frames": 8,
+      "frame_duration_ms": 90,
+      "repeat": "while excited",
+      "direction": "3/4 facing child",
+      "notes": "v2 FIX: smooth horizontal deformation of isolated original tail pixels with stationary root, fixed dog body and frame canvas; v1 rotation frames are obsolete."
+    },
+    "excited": {
+      "path": "excited/excited_{index:02d}.png",
+      "frames": 5,
+      "frame_duration_ms": [
+        130,
+        105,
+        145,
+        105,
+        180
+      ],
+      "repeat": "1-2 times after success",
+      "direction": "3/4 facing child"
+    },
+    "curious": {
+      "path": "curious/curious_{index:02d}.png",
+      "frames": 5,
+      "frame_duration_ms": [
+        175,
+        185,
+        370,
+        185,
+        190
+      ],
+      "repeat": "once on surprise/question",
+      "direction": "3/4 facing child"
+    },
+    "talk_existing": {
+      "path": "talk_existing/talk_{index:02d}.png",
+      "frames": 6,
+      "frame_duration_ms": 105,
+      "repeat": "while voice line plays",
+      "usage": "head-and-bust dialogue portrait only, NOT full-body walking sprite",
+      "source": "original six-frame user-approved talking strip"
+    },
+    "blink_existing": {
+      "path": "blink_existing/blink_{index:02d}.png",
+      "frames": 5,
+      "frame_duration_ms": [
+        80,
+        75,
+        105,
+        75,
+        80
+      ],
+      "repeat": "on idle interval",
+      "usage": "head-and-bust dialogue portrait only",
+      "source": "previously accepted blink sequence"
+    },
+    "orientation": {
+      "facing_child_front_3q": "orientation/facing_child_front_3q.png",
+      "facing_machine_back": "orientation/facing_machine_back.png",
+      "facing_machine_rear_lean": "orientation/facing_machine_rear_lean.png"
+    }
+  },
+  "warnings": [
+    "Do not regenerate Pita with text-to-image or invent white coat patches",
+    "This 2D pack is image-based, NOT a deformable animation rig; head-only talking/blink frames should not be pasted over full-body automatically",
+    "Do not mirror the facing_machine_back sprite to simulate front view",
+    "Original source back view is smaller than front master; enlarged with interpolation, do not claim native 2048px quality",
+    "Not yet visually QA-tested against actual Claude game runtime.",
+    "v1 tail_wag, excited and curious animations are superseded; never mix v1 frames with v2.",
+    "No character redesign: all frames use the existing approved raster, with transparent cutout limitations from the source art."
+  ],
+  "source_files": [
+    "source/pita_approved_body_cutout.png",
+    "source/pita_approved_rear_cutout.png",
+    "source/pita_approved_talk_source_strip.png"
+  ],
+  "replaces": "Pita Animation Production Pack v1",
+  "quality_checks": {
+    "tail_source_frame": "source/pita_approved_body_cutout.png",
+    "unaffected_pixels": "Only tail region changes within the wag sequence",
+    "all_sprite_frames": "768x768 RGBA",
+    "loop": "frame 07 (-8) -> frame 00 (0) with smooth step",
+    "game_test": "Check at actual game scale with contrasting backgrounds and all scene angles"
+  }
+}
