@@ -215,13 +215,13 @@ svg .tw{animation:tw 2.6s ease-in-out infinite}
 @keyframes efesExit{to{transform:translateX(-24px) scale(.88);opacity:0}}
 @keyframes efesSlump{to{transform:scaleY(.96) rotate(-1deg)}}
 @keyframes efesAdjust{44%{transform:rotate(2deg)}}
-.noam-idle{transform-origin:120px 372px;animation:noamBreathe 3.2s ease-in-out infinite}
-@keyframes noamBreathe{50%{transform:scaleY(1.008)}}
+.avatar-idle{transform-origin:120px 372px;animation:avatarBreathe 3.2s ease-in-out infinite}
+@keyframes avatarBreathe{50%{transform:scaleY(1.008)}}
 @keyframes avatarRun{from{transform:translate(-26px,3px)}45%{transform:translate(2px,-10px)}to{transform:translate(26px,0)}}
 .classroom-exit{animation:classroomExit .95s ease-in-out both}
 @keyframes classroomExit{to{transform:translateX(82px)}}
-.noam-field-run{animation:noamFieldRun linear both}
-@keyframes noamFieldRun{from{transform:translateX(-180px)}}
+.avatar-field-run{animation:avatarFieldRun linear both}
+@keyframes avatarFieldRun{from{transform:translateX(-180px)}}
 .falling{animation:fall 1.3s .5s cubic-bezier(.5,0,1,.6) forwards}
 @keyframes fall{to{transform:translateY(190px)}}
 @keyframes hop{40%{transform:translateY(-16px)}}
