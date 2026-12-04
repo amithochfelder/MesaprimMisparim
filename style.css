@@ -171,6 +171,12 @@ svg .tw{animation:tw 2.6s ease-in-out infinite}
 @keyframes rungIn{from{transform:scaleX(.2);opacity:0}}
 .screwIn{transform-box:fill-box;transform-origin:center;animation:screwIn .4s ease-out}
 @keyframes screwIn{from{transform:rotate(-270deg) scale(1.6)}}
+.ladder-spark{transform-box:fill-box;transform-origin:center;animation:ladderSpark .66s ease-out both}
+@keyframes ladderSpark{
+  from{transform:translate(calc(var(--spark-x) * -.85),18px) scale(.35)}
+  36%{transform:translate(0,-8px) scale(1.12)}
+  to{transform:translate(var(--spark-x),12px) scale(.45);opacity:0}
+}
 
 /* Vector characters: idle breathing, blinking and talking mouth */
 .ch .br{animation:breathe 3.4s ease-in-out infinite}
