@@ -229,7 +229,7 @@ svg .tw{animation:tw 2.6s ease-in-out infinite}
 .avatar-field-run{animation:avatarFieldRun linear both}
 @keyframes avatarFieldRun{from{transform:translateX(-180px)}}
 .falling{animation:fall 1.3s .5s cubic-bezier(.5,0,1,.6) forwards}
-@keyframes fall{to{transform:translateY(190px)}}
+@keyframes fall{to{transform:translateY(265px)}}
 @keyframes hop{40%{transform:translateY(-16px)}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.shoot{opacity:0}.ch .m-open{opacity:0}}
