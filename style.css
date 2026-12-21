@@ -194,7 +194,7 @@ svg .tw{animation:tw 2.6s ease-in-out infinite}
 @keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(14px);opacity:0}}
 .ch.enter{animation:enter .5s cubic-bezier(.2,1.4,.4,1)}
 @keyframes enter{from{opacity:0}}
-.ch.jump .br{animation:hop .5s ease-out 3}
+.ch.jump .br{animation:hop .5s ease-out 1}
 .avatar-run{animation:avatarRun .54s ease-out both}
 .efes-motion{transform-origin:120px 372px;pointer-events:none}
 .efes-motion[data-efes-pose=idle]{animation:efesBreathe 3.6s ease-in-out infinite}
@@ -366,3 +366,20 @@ svg .tw{animation:tw 2.6s ease-in-out infinite}
 .lifted{transform:scale(1.15);filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}
 .rope{fill:none;stroke:#C98712;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 .dropZone{fill:rgba(255,243,214,.12);stroke:#FFF3D6;stroke-width:3;stroke-dasharray:8 6}
+/* playtest 2026-12-21: gentle attention cues (no shaking, no red) */
+#pad .keys.look button{animation:keyLook 1.5s ease-in-out 1}
+#pad .keys.look button:nth-child(3n){animation-delay:.08s}#pad .keys.look button:nth-child(3n+1){animation-delay:.16s}
+@keyframes keyLook{30%{background:#FFE596;box-shadow:0 0 0 4px rgba(255,201,74,.55),0 4px 0 var(--gold-deep);transform:translateY(-3px)}}
+#pad .helpbtn.nudge{animation:helpNudge 2.2s ease-in-out infinite;border-color:var(--gold,#FFC94A)}
+@keyframes helpNudge{0%,100%{box-shadow:0 0 0 0 rgba(255,201,74,0)}50%{box-shadow:0 0 0 7px rgba(255,201,74,.35),0 0 18px rgba(255,201,74,.55);transform:scale(1.04)}}
+#pad .opts .opt{animation:optLook 1.4s ease-in-out .6s 2}
+@keyframes optLook{50%{transform:translateY(-5px) scale(1.06);box-shadow:0 0 0 5px rgba(255,201,74,.45)}}
+.sheaf-guide .gpath{stroke:#FFE596;stroke-width:4;stroke-dasharray:4 10;stroke-linecap:round;fill:none;opacity:.85;animation:guideDash 1s linear infinite}
+@keyframes guideDash{to{stroke-dashoffset:-28}}
+/* playtest round 2: one save per player on the title screen; the hint lamp; the magic jar */
+.hero .saves{display:flex;flex-direction:column;gap:10px;align-items:center;margin-bottom:10px}
+.hero .save-slot{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.hero .save-slot small{font-size:.62em;opacity:.85;font-weight:500}
+#pad .helpbtn .bulb{font-size:1.05em;margin-inline-end:2px}
+.giftJar{transform-box:fill-box;transform-origin:50% 100%;animation:giftFloat 2.4s ease-in-out infinite}
+@keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
