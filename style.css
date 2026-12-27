@@ -355,9 +355,13 @@ svg .tw{animation:tw 2.6s ease-in-out infinite}
   28%{transform:translateY(-3px) rotate(-9deg)}
   65%{transform:rotate(13deg)}
 }
+/* 2026-12-27: each sheaf hops on its way (the delay matches its turn in the wave) */
+.shf-hop.hop{animation:sheafHop .7s cubic-bezier(.3,.6,.4,1) both}
+@keyframes sheafHop{0%,100%{transform:translateY(0)}42%{transform:translateY(-30px) rotate(-6deg)}78%{transform:translateY(2px)}}
 @media (prefers-reduced-motion: reduce){
   .shf{transition:none}
   .shf-bowing .shf-stalks{animation:none}
+  .shf-hop.hop{animation:none}
 }
 /* mission 3: jars pop onto the shelf */
 .jarIn{transform-box:fill-box;transform-origin:50% 100%;animation:jarPop .38s cubic-bezier(.2,1.6,.4,1) both}
