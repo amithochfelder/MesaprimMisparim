@@ -397,3 +397,36 @@ svg .tw{animation:tw 2.6s ease-in-out infinite}
   @keyframes jarWake{45%{transform:rotate(-11deg)}75%{transform:rotate(6deg)}}
 }
 @media (prefers-reduced-motion:reduce){.jarDream .bowJar{transform:rotate(40deg)}}
+
+
+/* The heat pose takes over the body only for the first words of KA02. */
+.ch:has(> .heat-action .ido-hot) > .player-avatar { visibility:hidden }
+.ido-hot { transform-origin:120px 372px; animation:heat-sigh 1.52s ease-in-out both }
+.heat-drop { animation:sweat-bead .76s ease-in both }
+@keyframes heat-sigh {
+  0%,100% {transform:rotate(0)}
+  32% {transform:rotate(-2deg)}
+  75% {transform:rotate(1deg) scaleY(.985)}
+}
+@keyframes sweat-bead {
+  0% {opacity:0;transform:translate(0,-7px) scale(.4)}
+  24% {opacity:1}
+  74% {opacity:1;transform:translate(-4px,15px)}
+  100% {opacity:0;transform:translate(-7px,29px) scale(.7)}
+}
+
+/* Separate the tail at the haunch, behind the leg, on the approved wag frames. */
+.fan-dog .fan-tail {
+  clip-path:polygon(0 51%,44% 51%,29% 69%,29% 85%,0 85%) fill-box;
+  transform-box:fill-box;
+  transform-origin:28.5% 80%;
+  animation:fan-sweep .72s ease-in-out infinite;
+}
+.fan-dog .fan-tail + .pita-body {
+  clip-path:polygon(0 0,100% 0,100% 100%,29% 100%,29% 69%,44% 51%,0 51%) fill-box;
+}
+@keyframes fan-sweep {
+  0%,100% {transform:rotate(0)}
+  25% {transform:rotate(7deg)}
+  75% {transform:rotate(-46deg)}
+}
