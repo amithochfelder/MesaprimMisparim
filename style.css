@@ -383,3 +383,17 @@ svg .tw{animation:tw 2.6s ease-in-out infinite}
 #pad .helpbtn .bulb{font-size:1.05em;margin-inline-end:2px}
 .giftJar{transform-box:fill-box;transform-origin:50% 100%;animation:giftFloat 2.4s ease-in-out infinite}
 @keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+
+@media (prefers-reduced-motion:reduce){.giftJar{animation:none}}
+/* Story beats. The HUD jar is awake, the gift opens one eye on the child's cue. */
+.jarLid,.giftJar:not(.awake) .jarEye,.giftJar.awake .jarLid{display:none}
+.giftJar:not(.awake) .jarLid{display:inline}
+#bakerLight{opacity:.38}
+#bakerLight.talking{opacity:1}
+@keyframes jarBow{0%,100%{transform:rotate(0)}45%,67%{transform:rotate(62deg)}}
+@media (prefers-reduced-motion:no-preference){
+  .jarDream .bowJar{animation:jarBow 1.45s ease-in-out both}
+  .giftJar.awake{animation:jarWake .48s ease-out;transform-origin:center;transform-box:fill-box}
+  @keyframes jarWake{45%{transform:rotate(-11deg)}75%{transform:rotate(6deg)}}
+}
+@media (prefers-reduced-motion:reduce){.jarDream .bowJar{transform:rotate(40deg)}}
